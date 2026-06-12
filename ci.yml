@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────────
+# .github/workflows/ci.yml
+# CI Pipeline – Build & Push Docker Image to Docker Hub
+#
+# TRIGGER: Pull Request targeting the "develop" branch
+# STEPS  : Checkout → Docker Login → Build → Tag → Push
+# ─────────────────────────────────────────────────────────────────
+
+name: CI – Build & Push Docker Image
+
+on:
+  pull_request:
+    branches:
+      - develop          # Only PRs targeting "develop" trigger this
+
+jobs:
+  build-and-push:
+    name: Build and Push to Docker Hub
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1 – Checkout the repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2 – Log in to Docker Hub using TL's secrets
+      - name: Docker Login
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Step 3 – Build the Docker image from the Dockerfile
+      - name: Build Docker Image
+        run: |
+          docker build -t taskflow .
+
+      # Step 4 – Tag the image with 'latest' AND the short commit SHA
+      - name: Tag Docker Image
+        run: |
+          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+          docker tag taskflow ${{ secrets.DOCKERHUB_USERNAME }}/taskflow:latest
+          docker tag taskflow ${{ secrets.DOCKERHUB_USERNAME }}/taskflow:$SHORT_SHA
+          echo "Tagged as: latest and $SHORT_SHA"
+
+      # Step 5 – Push both tags to Docker Hub
+      - name: Push Docker Image to Docker Hub
+        run: |
+          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/taskflow:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/taskflow:$SHORT_SHA
+          echo "✅ Docker image pushed successfully."

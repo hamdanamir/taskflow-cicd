@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – About</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">⚡ TaskFlow</a>
+  <a href="index.html">Dashboard</a>
+  <a href="add-task.html">Add Task</a>
+  <a href="task-list.html">Task List</a>
+  <a href="task-detail.html">Task Detail</a>
+  <a href="about.html" class="active">About</a>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>About TaskFlow ⚡</h1>
+    <p>Everything you need to know about this application.</p>
+  </div>
+
+  <!-- About section -->
+  <div class="card">
+    <div class="section-title">What is TaskFlow?</div>
+    <p style="color:var(--muted); line-height:1.75; margin-top:0.5rem;">
+      TaskFlow is a lightweight, browser-based task management application built as part of the
+      DevOps Fundamentals course (Spring 2026). It demonstrates a complete CI/CD pipeline:
+      from feature branch development to automated Docker-based deployment on Render,
+      powered by GitHub Actions.
+    </p>
+    <p style="color:var(--muted); line-height:1.75; margin-top:0.75rem;">
+      The application consists of five HTML pages, each developed by a separate team member
+      on their own feature branch, integrated via Pull Requests, and automatically deployed
+      through the CD pipeline upon merge.
+    </p>
+  </div>
+
+  <!-- Features -->
+  <div class="card">
+    <div class="section-title">Key Features</div>
+    <ul style="list-style:none; margin-top:0.5rem; display:flex; flex-direction:column; gap:0.75rem;">
+      <li style="display:flex; gap:0.75rem; align-items:flex-start;">
+        <span style="font-size:1.2rem;">📊</span>
+        <div>
+          <strong>Dashboard</strong>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:2px;">See total, pending, and completed task counts at a glance.</p>
+        </div>
+      </li>
+      <li style="display:flex; gap:0.75rem; align-items:flex-start;">
+        <span style="font-size:1.2rem;">➕</span>
+        <div>
+          <strong>Add Task</strong>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:2px;">Create new tasks with a title, description, due date, and priority level.</p>
+        </div>
+      </li>
+      <li style="display:flex; gap:0.75rem; align-items:flex-start;">
+        <span style="font-size:1.2rem;">📋</span>
+        <div>
+          <strong>Task List</strong>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:2px;">Browse all tasks and filter by status (All / Pending / Completed / High Priority).</p>
+        </div>
+      </li>
+      <li style="display:flex; gap:0.75rem; align-items:flex-start;">
+        <span style="font-size:1.2rem;">🔍</span>
+        <div>
+          <strong>Task Detail</strong>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:2px;">View the full details of a task, mark it complete, or delete it.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- How to use -->
+  <div class="card">
+    <div class="section-title">How to Use TaskFlow</div>
+    <ol style="margin-top:0.75rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.7rem; color:var(--muted); line-height:1.7;">
+      <li>Open the <a href="index.html" style="color:var(--primary);">Dashboard</a> to get a quick overview of your tasks.</li>
+      <li>Click <a href="add-task.html" style="color:var(--primary);">Add Task</a> in the nav bar to create a new task — fill in the title, description, due date, and priority.</li>
+      <li>Go to <a href="task-list.html" style="color:var(--primary);">Task List</a> to see all tasks. Use the filter buttons (All / Pending / Completed / High Priority) to narrow down the view.</li>
+      <li>Click <strong>View</strong> on any task row to open its <a href="task-detail.html" style="color:var(--primary);">Task Detail</a> page.</li>
+      <li>On the detail page, mark the task as complete or delete it using the action buttons.</li>
+    </ol>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="card">
+    <div class="section-title">Tech Stack & CI/CD</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-top:0.75rem;">
+      <div style="background:var(--surface2); border-radius:8px; padding:1rem;">
+        <div style="font-weight:700; margin-bottom:0.25rem;">Frontend</div>
+        <div style="color:var(--muted); font-size:0.88rem;">HTML5, CSS3, Vanilla JS</div>
+      </div>
+      <div style="background:var(--surface2); border-radius:8px; padding:1rem;">
+        <div style="font-weight:700; margin-bottom:0.25rem;">Containerization</div>
+        <div style="color:var(--muted); font-size:0.88rem;">Docker + nginx</div>
+      </div>
+      <div style="background:var(--surface2); border-radius:8px; padding:1rem;">
+        <div style="font-weight:700; margin-bottom:0.25rem;">CI Pipeline</div>
+        <div style="color:var(--muted); font-size:0.88rem;">GitHub Actions → Docker Hub</div>
+      </div>
+      <div style="background:var(--surface2); border-radius:8px; padding:1rem;">
+        <div style="font-weight:700; margin-bottom:0.25rem;">CD Pipeline</div>
+        <div style="color:var(--muted); font-size:0.88rem;">GitHub Actions → Render</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>TaskFlow © 2026 – Built with ❤️ by the DevOps Team</footer>
+</body>
+</html>

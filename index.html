@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">⚡ TaskFlow</a>
+  <a href="index.html" class="active">Dashboard</a>
+  <a href="add-task.html">Add Task</a>
+  <a href="task-list.html">Task List</a>
+  <a href="task-detail.html">Task Detail</a>
+  <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Welcome back! 👋</h1>
+    <p>Here's an overview of all your tasks at a glance.</p>
+  </div>
+
+  <!-- Summary Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="number">12</div>
+      <div class="label">Total Tasks</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" style="color:var(--warning)">5</div>
+      <div class="label">Pending</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" style="color:var(--success)">7</div>
+      <div class="label">Completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" style="color:var(--danger)">2</div>
+      <div class="label">High Priority</div>
+    </div>
+  </div>
+
+  <!-- Recent Tasks -->
+  <div class="card">
+    <div class="section-title">Recent Tasks</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Priority</th>
+          <th>Due Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Design new landing page</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>2026-06-15</td>
+          <td><span class="badge badge-pending">Pending</span></td>
+        </tr>
+        <tr>
+          <td>Fix login bug</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td>2026-06-12</td>
+          <td><span class="badge badge-completed">Completed</span></td>
+        </tr>
+        <tr>
+          <td>Write API documentation</td>
+          <td><span class="badge badge-low">Low</span></td>
+          <td>2026-06-20</td>
+          <td><span class="badge badge-pending">Pending</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Navigation Cards -->
+  <div class="card">
+    <div class="section-title">Quick Navigation</div>
+    <div class="nav-links-grid">
+      <a class="nav-link-card" href="add-task.html">
+        <div class="icon">➕</div>
+        <div class="title">Add Task</div>
+        <div class="desc">Create a new task with details</div>
+      </a>
+      <a class="nav-link-card" href="task-list.html">
+        <div class="icon">📋</div>
+        <div class="title">Task List</div>
+        <div class="desc">View and filter all tasks</div>
+      </a>
+      <a class="nav-link-card" href="task-detail.html">
+        <div class="icon">🔍</div>
+        <div class="title">Task Detail</div>
+        <div class="desc">View full details of a task</div>
+      </a>
+      <a class="nav-link-card" href="about.html">
+        <div class="icon">ℹ️</div>
+        <div class="title">About / Help</div>
+        <div class="desc">Learn how to use TaskFlow</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>TaskFlow © 2026 – Built with ❤️ by the DevOps Team</footer>
+</body>
+</html>

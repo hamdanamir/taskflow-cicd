@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Task List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">⚡ TaskFlow</a>
+  <a href="index.html">Dashboard</a>
+  <a href="add-task.html">Add Task</a>
+  <a href="task-list.html" class="active">Task List</a>
+  <a href="task-detail.html">Task Detail</a>
+  <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>All Tasks</h1>
+    <p>Browse, filter, and manage all your tasks from here.</p>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+    <button class="filter-btn" onclick="filterTasks('Pending', this)">Pending</button>
+    <button class="filter-btn" onclick="filterTasks('Completed', this)">Completed</button>
+    <button class="filter-btn" onclick="filterTasks('High', this)">🔴 High Priority</button>
+  </div>
+
+  <div class="card" style="padding:0; overflow:hidden;">
+    <table id="taskTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Title</th>
+          <th>Due Date</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="taskBody">
+        <tr data-status="Pending" data-priority="High">
+          <td>1</td>
+          <td>Design new landing page</td>
+          <td>2026-06-15</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td><span class="badge badge-pending">Pending</span></td>
+          <td><a href="task-detail.html" class="btn btn-outline" style="padding:3px 10px;font-size:0.78rem;">View</a></td>
+        </tr>
+        <tr data-status="Completed" data-priority="Medium">
+          <td>2</td>
+          <td>Fix login bug</td>
+          <td>2026-06-12</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td><span class="badge badge-completed">Completed</span></td>
+          <td><a href="task-detail.html" class="btn btn-outline" style="padding:3px 10px;font-size:0.78rem;">View</a></td>
+        </tr>
+        <tr data-status="Pending" data-priority="Low">
+          <td>3</td>
+          <td>Write API documentation</td>
+          <td>2026-06-20</td>
+          <td><span class="badge badge-low">Low</span></td>
+          <td><span class="badge badge-pending">Pending</span></td>
+          <td><a href="task-detail.html" class="btn btn-outline" style="padding:3px 10px;font-size:0.78rem;">View</a></td>
+        </tr>
+        <tr data-status="Completed" data-priority="High">
+          <td>4</td>
+          <td>Set up CI/CD pipeline</td>
+          <td>2026-06-10</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td><span class="badge badge-completed">Completed</span></td>
+          <td><a href="task-detail.html" class="btn btn-outline" style="padding:3px 10px;font-size:0.78rem;">View</a></td>
+        </tr>
+        <tr data-status="Pending" data-priority="Medium">
+          <td>5</td>
+          <td>Code review for PR #42</td>
+          <td>2026-06-18</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td><span class="badge badge-pending">Pending</span></td>
+          <td><a href="task-detail.html" class="btn btn-outline" style="padding:3px 10px;font-size:0.78rem;">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:right; margin-top:1rem;">
+    <a href="add-task.html" class="btn btn-primary">➕ Add New Task</a>
+  </div>
+</div>
+
+<footer>TaskFlow © 2026 – Built with ❤️ by the DevOps Team</footer>
+
+<script>
+  function filterTasks(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const rows = document.querySelectorAll('#taskBody tr');
+    rows.forEach(row => {
+      const status   = row.dataset.status;
+      const priority = row.dataset.priority;
+      if (filter === 'all') {
+        row.style.display = '';
+      } else if (filter === 'High') {
+        row.style.display = priority === 'High' ? '' : 'none';
+      } else {
+        row.style.display = status === filter ? '' : 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

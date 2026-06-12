@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────
+# .github/workflows/cd.yml
+# CD Pipeline – Deploy to Render via Webhook
+#
+# TRIGGER: Push event on the "develop" branch
+#          (happens automatically when a PR is merged into develop)
+# STEPS  : Checkout → Declare Environment → curl POST → Confirm
+# NOTE   : NO Docker build/push here — that is CI's responsibility
+# ─────────────────────────────────────────────────────────────────
+
+name: CD – Deploy to Render
+
+on:
+  push:
+    branches:
+      - develop          # Fires when a PR is merged into "develop"
+
+jobs:
+  deploy:
+    name: Deploy to Render
+    runs-on: ubuntu-latest
+    environment: development    # Unlocks the RENDER_DEPLOY_HOOK_URL secret
+
+    steps:
+      # Step 1 – Checkout the repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2 – Environment is declared above (environment: development)
+      #          This gives the job access to RENDER_DEPLOY_HOOK_URL
+
+      # Step 3 – Trigger Render deployment via the deploy hook (HTTP POST)
+      - name: Deploy to Render
+        run: |
+          curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          echo "Deploy hook triggered successfully."
+
+      # Step 4 – Confirm deployment with a timestamped message
+      - name: Deployment Confirmation
+        run: |
+          echo "────────────────────────────────────────"
+          echo "✅ TaskFlow deployed to Render!"
+          echo "🕒 Timestamp: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "🌿 Branch   : develop"
+          echo "📦 Commit   : ${{ github.sha }}"
+          echo "────────────────────────────────────────"
